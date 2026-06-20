@@ -41,17 +41,6 @@
   /* ---------- utility ---------- */
   .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
   .mono{font-family:var(--mono);}
-  .badge{
-    display:inline-flex; align-items:center; gap:6px;
-    font-family:var(--mono); font-size:11px; font-weight:700;
-    letter-spacing:0.06em; text-transform:uppercase;
-    padding:3px 9px; border-radius:3px;
-    background:rgba(31,111,74,0.12); color:var(--pass);
-    border:1px solid rgba(31,111,74,0.35);
-  }
-  .badge::before{content:"✓"; font-weight:800;}
-  .badge.skip{background:rgba(138,145,153,0.12); color:var(--muted); border-color:rgba(138,145,153,0.3);}
-  .badge.skip::before{content:"○";}
 
   /* ---------- top bar / nav ---------- */
   header.topbar{
@@ -124,12 +113,8 @@
   .sec-head{
     display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap;
   }
-  .sec-num{font-family:var(--mono); color:var(--muted); font-size:13px;}
   h2.sec-title{
     font-family:var(--mono); font-weight:800; font-size:26px; letter-spacing:-0.01em;
-  }
-  .sec-sub{
-    font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-bottom:34px;
   }
 
   /* ---------- about ---------- */
@@ -188,7 +173,6 @@
     padding:14px 18px; background:#FAFBFA; border-bottom:1px solid var(--line);
     flex-wrap:wrap;
   }
-  .case-id{font-family:var(--mono); font-size:12px; color:var(--muted);}
   .case-title{font-weight:700; font-size:16px; margin-top:2px;}
   .case-body{padding:18px;}
   .case-body p{font-size:14.5px; color:#272C36; margin-bottom:12px;}
@@ -242,7 +226,7 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="runner-id"><span class="runner-dot"></span> shraddhesh_kulkarni.spec</div>
+    <div class="runner-id"><span class="runner-dot"></span> Shraddhesh Kulkarni</div>
     <nav class="steps">
       <a href="#about">about</a>
       <a href="#skills">skills</a>
@@ -256,12 +240,12 @@
 
 <section class="suite">
   <div class="wrap">
-    <div class="suite-path">$ run-suite <span class="seg">--target=career</span> <span class="seg">--env=production</span></div>
+    <!-- <div class="suite-path">$ run-suite <span class="seg">--target=career</span> <span class="seg">--env=production</span></div> -->
     <h1 class="name">Shraddhesh Kulkarni</h1>
     <div class="role-line">QA Test Coordinator — <strong>Automation &amp; Manual Testing</strong>, Banking &amp; Financial Systems</div>
 
     <div class="summary-grid">
-      <div class="summary-cell"><span class="num">5+</span><span class="lbl">Years Experience</span></div>
+      <div class="summary-cell"><span class="num">6+</span><span class="lbl">Years Experience</span></div>
       <div class="summary-cell"><span class="num">9</span><span class="lbl">Projects Delivered</span></div>
       <div class="summary-cell"><span class="num">12+</span><span class="lbl">Skills Verified</span></div>
       <div class="summary-cell"><span class="num">7</span><span class="lbl">Awards Received</span></div>
@@ -271,20 +255,17 @@
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2></div>
-    <div class="sec-sub">// test_about_section — verifying professional identity</div>
+    <div class="sec-head"><h2 class="sec-title">About</h2></div>
     <div class="about-body">
       <p>I'm a Quality Assurance Test Coordinator with <strong>5+ years</strong> of experience across automation and manual testing — validating, implementing, and deploying large, complex, and mission-critical projects in banking and cloud migration.</p>
       <p>Currently, I'm a Consultant at <strong>Capgemini</strong>, testing applications through an Azure cloud migration — validating on-premise apps in lower environments, then confirming zero-regression parity after migration to Azure across 150+ applications. Previously, at Tata Consultancy Services, I worked across automation frameworks including Java Selenium, Robot Framework, TestNG, Python, and scriptless tools like Qualitia and UFT for CIBC, a major North American bank — leading a team of 5–6 associates across 9 cross-functional teams.</p>
-      <div class="assert">assert(career.status) <span>== "PASSING"</span></div>
     </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Skills</h2></div>
-    <div class="sec-sub">// test_skills_section — checking tool &amp; framework coverage</div>
+    <div class="sec-head"><h2 class="sec-title">Skills</h2></div>
     <div class="skill-groups">
       <div class="skill-group">
         <h3>Automation Frameworks</h3>
@@ -336,8 +317,7 @@
 
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Experience</h2></div>
-    <div class="sec-sub">// test_experience_section — build log, chronological</div>
+    <div class="sec-head"><h2 class="sec-title">Experience</h2></div>
 
     <div class="timeline">
       <div class="tl-entry">
@@ -384,13 +364,11 @@
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Projects</h2></div>
-    <div class="sec-sub">// test_projects_section — 8 test cases, all passing</div>
+    <div class="sec-head"><h2 class="sec-title">Projects</h2></div>
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-09</div><div class="case-title">Azure Cloud Migration — Validation Suite</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">Azure Cloud Migration — Validation Suite</div></div>
       </div>
       <div class="case-body">
         <p>End-to-end migration testing for applications moving from on-premise to Azure. Each application is baseline-tested in its lower on-premise environment, then re-validated post-migration in Azure to confirm identical behavior with zero functional regression. 150+ applications migrated and verified to date.</p>
@@ -406,8 +384,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-01</div><div class="case-title">CIBC Web Automation</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CIBC Web Automation</div></div>
       </div>
       <div class="case-body">
         <p>Desktop browser automation suite for CIBC's web banking platform — covering core retail banking flows end-to-end.</p>
@@ -417,8 +394,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-02</div><div class="case-title">CIBC Mobile Web Automation</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CIBC Mobile Web Automation</div></div>
       </div>
       <div class="case-body">
         <p>Mobile browser automation for CIBC's responsive banking interface, validated across device viewports.</p>
@@ -428,8 +404,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-03</div><div class="case-title">CIBC Mobile App Automation</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CIBC Mobile App Automation</div></div>
       </div>
       <div class="case-body">
         <p>Native test automation for the CIBC mobile application across iOS, Android, and iPad platforms.</p>
@@ -439,8 +414,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-04</div><div class="case-title">CAMS Automation</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CAMS Automation</div></div>
       </div>
       <div class="case-body">
         <p>Designed and built a custom user interface for the client as part of the CAMS automation initiative.</p>
@@ -450,8 +424,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-05</div><div class="case-title">Horizon Application Automation</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">Horizon Application Automation</div></div>
       </div>
       <div class="case-body">
         <p>Automated a desktop application end-to-end using the Qualitia scriptless automation tool.</p>
@@ -461,8 +434,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-06</div><div class="case-title">CIBC CLASS Modeling</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CIBC CLASS Modeling</div></div>
       </div>
       <div class="case-body">
         <p>Built ConfirmIQ functional and automation models for the CIBC CLASS application.</p>
@@ -472,8 +444,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-07</div><div class="case-title">Database Comparison Utility</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">Database Comparison Utility</div></div>
       </div>
       <div class="case-body">
         <p>Created a custom utility to compare database states and generate readable Excel comparison reports.</p>
@@ -483,8 +454,7 @@
 
     <div class="case">
       <div class="case-head">
-        <div><div class="case-id">TC-08</div><div class="case-title">CIBC Mortgage Web Application</div></div>
-        <span class="badge">Pass</span>
+        <div><div class="case-title">CIBC Mortgage Web Application</div></div>
       </div>
       <div class="case-body">
         <p>Automated the CIBC mortgage web application's core workflows using Robot Framework.</p>
@@ -496,8 +466,7 @@
 
 <section id="awards">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Achievements</h2></div>
-    <div class="sec-sub">// test_achievements_section — recognitions logged</div>
+    <div class="sec-head"><h2 class="sec-title">Achievements</h2></div>
     <ul class="tl-list" style="max-width:680px;">
       <li><strong>Applause Award</strong> (Jul 2024) — successful delivery of automation package with zero issues.</li>
       <li><strong>On The Spot Award</strong> (Apr 2024) — project delivered without production issues.</li>
@@ -512,8 +481,7 @@
 
 <section id="certs">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Certifications &amp; Education</h2></div>
-    <div class="sec-sub">// test_certs_section — credentials validated</div>
+    <div class="sec-head"><h2 class="sec-title">Certifications &amp; Education</h2></div>
     <div class="cert-grid">
       <div class="cert">
         <div class="cert-name">MFDM™ AI Aware Certification</div>
@@ -545,8 +513,7 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Contact</h2></div>
-    <div class="sec-sub">// test_contact_section — ready to connect</div>
+    <div class="sec-head"><h2 class="sec-title">Contact</h2></div>
     <div class="contact-panel">
       <div>
         <h3>Let's run this suite together.</h3>
