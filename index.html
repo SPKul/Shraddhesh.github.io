@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shraddhesh Kulkarni — QA Test Coordinator</title>
+<meta name="description" content="Shraddhesh Kulkarni — Quality Assurance Test Coordinator. 5+ years in automation & manual testing for banking systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --paper:#F4F6F4;
+    --panel:#161B26;
+    --panel-light:#FFFFFF;
+    --pass:#1F6F4A;
+    --pass-bright:#2E9E6A;
+    --fail:#B23A2E;
+    --muted:#8A9199;
+    --line:#D9DDE0;
+    --line-dark:#2A3142;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--pass-bright); color:#fff;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- utility ---------- */
+  .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
+  .mono{font-family:var(--mono);}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:11px; font-weight:700;
+    letter-spacing:0.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:3px;
+    background:rgba(31,111,74,0.12); color:var(--pass);
+    border:1px solid rgba(31,111,74,0.35);
+  }
+  .badge::before{content:"✓"; font-weight:800;}
+  .badge.skip{background:rgba(138,145,153,0.12); color:var(--muted); border-color:rgba(138,145,153,0.3);}
+  .badge.skip::before{content:"○";}
+
+  /* ---------- top bar / nav ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink); color:var(--paper);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 28px; max-width:980px; margin:0 auto;
+    font-family:var(--mono); font-size:13px;
+  }
+  .runner-id{display:flex; align-items:center; gap:10px; color:var(--paper); font-weight:700;}
+  .runner-dot{width:8px; height:8px; border-radius:50%; background:var(--pass-bright); box-shadow:0 0 0 3px rgba(46,158,106,0.25);}
+  nav.steps{display:flex; gap:22px;}
+  nav.steps a{
+    color:var(--muted); text-decoration:none; font-size:12.5px;
+    letter-spacing:0.02em; position:relative; padding-bottom:2px;
+  }
+  nav.steps a:hover, nav.steps a:focus-visible{color:var(--pass-bright);}
+  nav.steps a:focus-visible{outline:2px solid var(--pass-bright); outline-offset:3px;}
+  @media (max-width:680px){ nav.steps{display:none;} }
+
+  /* ---------- hero: suite header ---------- */
+  .suite{
+    background:var(--ink); color:var(--paper);
+    padding:64px 0 46px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .suite-path{
+    font-family:var(--mono); font-size:12.5px; color:var(--muted);
+    margin-bottom:18px; letter-spacing:0.02em;
+  }
+  .suite-path .seg{color:var(--pass-bright);}
+  h1.name{
+    font-family:var(--mono); font-weight:800;
+    font-size:clamp(34px, 6vw, 58px);
+    line-height:1.05; letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+  .role-line{
+    font-size:18px; color:#C9CFD6; font-weight:500; margin-bottom:28px;
+  }
+  .role-line strong{color:var(--paper); font-weight:700;}
+
+  .summary-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    border:1px solid var(--line-dark); border-radius:6px; overflow:hidden;
+    margin-top:8px;
+  }
+  .summary-cell{
+    padding:16px 18px; border-right:1px solid var(--line-dark);
+  }
+  .summary-cell:last-child{border-right:none;}
+  .summary-cell .num{
+    font-family:var(--mono); font-weight:800; font-size:24px; color:var(--pass-bright);
+    display:block;
+  }
+  .summary-cell .lbl{
+    font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:3px; display:block;
+  }
+  @media (max-width:680px){
+    .summary-grid{grid-template-columns:repeat(2,1fr);}
+    .summary-cell:nth-child(2){border-right:none;}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap;
+  }
+  .sec-num{font-family:var(--mono); color:var(--muted); font-size:13px;}
+  h2.sec-title{
+    font-family:var(--mono); font-weight:800; font-size:26px; letter-spacing:-0.01em;
+  }
+  .sec-sub{
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-bottom:34px;
+  }
+
+  /* ---------- about ---------- */
+  .about-body{max-width:660px; font-size:16px; color:#272C36;}
+  .about-body p{margin-bottom:16px;}
+  .about-body .assert{
+    font-family:var(--mono); font-size:13px; color:var(--pass);
+    margin-top:22px; padding-top:18px; border-top:1px dashed var(--line);
+  }
+  .about-body .assert span{color:var(--ink); font-weight:600;}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:680px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group h3{
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;
+  }
+  .skill-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-chip{
+    font-family:var(--mono); font-size:13px; font-weight:500;
+    padding:7px 12px; border-radius:4px;
+    background:#fff; border:1px solid var(--line);
+    transition:border-color .15s, transform .15s;
+  }
+  .skill-chip:hover{border-color:var(--pass); transform:translateY(-1px);}
+
+  /* ---------- experience timeline ---------- */
+  .timeline{position:relative; padding-left:26px; border-left:2px solid var(--line);}
+  .tl-entry{position:relative; padding-bottom:38px;}
+  .tl-entry:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-32px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--pass); border:3px solid var(--paper); box-shadow:0 0 0 2px var(--pass);
+  }
+  .tl-meta{font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .tl-role{font-size:18px; font-weight:700; margin-bottom:2px;}
+  .tl-org{font-size:14px; color:var(--muted); margin-bottom:12px;}
+  .tl-list{list-style:none; font-size:14.5px; color:#272C36;}
+  .tl-list li{position:relative; padding-left:18px; margin-bottom:7px;}
+  .tl-list li::before{content:"›"; position:absolute; left:0; color:var(--pass); font-weight:800;}
+  .tl-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .tl-tag{
+    font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:3px;
+    background:rgba(31,111,74,0.08); color:var(--pass); border:1px solid rgba(31,111,74,0.25);
+  }
+
+  /* ---------- projects as test cases ---------- */
+  .case{
+    border:1px solid var(--line); border-radius:8px; background:#fff;
+    margin-bottom:18px; overflow:hidden;
+  }
+  .case-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 18px; background:#FAFBFA; border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .case-id{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .case-title{font-weight:700; font-size:16px; margin-top:2px;}
+  .case-body{padding:18px;}
+  .case-body p{font-size:14.5px; color:#272C36; margin-bottom:12px;}
+  .case-steps{list-style:none; margin-bottom:12px;}
+  .case-steps li{
+    font-family:var(--mono); font-size:12.5px; color:#4A515C;
+    padding:5px 0; border-top:1px dashed var(--line);
+  }
+  .case-steps li:first-child{border-top:none;}
+  .case-steps li::before{content:"step → "; color:var(--muted);}
+  .case-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .case-tag{
+    font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:3px;
+    background:var(--ink); color:var(--paper);
+  }
+
+  /* ---------- certifications ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media (max-width:680px){.cert-grid{grid-template-columns:1fr;}}
+  .cert{
+    border:1px solid var(--line); border-radius:6px; padding:16px 18px; background:#fff;
+  }
+  .cert-name{font-weight:700; font-size:14.5px; margin-bottom:4px;}
+  .cert-desc{font-size:13px; color:var(--muted);}
+
+  /* ---------- contact / footer ---------- */
+  .contact-panel{
+    background:var(--ink); color:var(--paper); border-radius:10px;
+    padding:40px 36px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .contact-panel h3{font-family:var(--mono); font-size:22px; margin-bottom:8px;}
+  .contact-panel p{color:#C9CFD6; font-size:14.5px; max-width:420px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:13.5px;}
+  .contact-links a{
+    text-decoration:none; color:var(--paper);
+    display:flex; align-items:center; gap:8px;
+    padding:9px 14px; border:1px solid var(--line-dark); border-radius:5px;
+    transition:border-color .15s, background .15s;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{border-color:var(--pass-bright); background:rgba(46,158,106,0.08);}
+  .contact-links a:focus-visible{outline:2px solid var(--pass-bright); outline-offset:2px;}
+
+  footer{
+    text-align:center; padding:30px 0; font-family:var(--mono);
+    font-size:12px; color:var(--muted);
+  }
+  footer .pass-final{color:var(--pass); font-weight:700;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="runner-id"><span class="runner-dot"></span> shraddhesh_kulkarni.spec</div>
+    <nav class="steps">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="suite">
+  <div class="wrap">
+    <div class="suite-path">$ run-suite <span class="seg">--target=career</span> <span class="seg">--env=production</span></div>
+    <h1 class="name">Shraddhesh Kulkarni</h1>
+    <div class="role-line">QA Test Coordinator — <strong>Automation &amp; Manual Testing</strong>, Banking &amp; Financial Systems</div>
+
+    <div class="summary-grid">
+      <div class="summary-cell"><span class="num">5+</span><span class="lbl">Years Experience</span></div>
+      <div class="summary-cell"><span class="num">9</span><span class="lbl">Projects Delivered</span></div>
+      <div class="summary-cell"><span class="num">12+</span><span class="lbl">Skills Verified</span></div>
+      <div class="summary-cell"><span class="num">7</span><span class="lbl">Awards Received</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2></div>
+    <div class="sec-sub">// test_about_section — verifying professional identity</div>
+    <div class="about-body">
+      <p>I'm a Quality Assurance Test Coordinator with <strong>5+ years</strong> of experience across automation and manual testing — validating, implementing, and deploying large, complex, and mission-critical projects in banking and cloud migration.</p>
+      <p>Currently, I'm a Consultant at <strong>Capgemini</strong>, testing applications through an Azure cloud migration — validating on-premise apps in lower environments, then confirming zero-regression parity after migration to Azure across 150+ applications. Previously, at Tata Consultancy Services, I worked across automation frameworks including Java Selenium, Robot Framework, TestNG, Python, and scriptless tools like Qualitia and UFT for CIBC, a major North American bank — leading a team of 5–6 associates across 9 cross-functional teams.</p>
+      <div class="assert">assert(career.status) <span>== "PASSING"</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Skills</h2></div>
+    <div class="sec-sub">// test_skills_section — checking tool &amp; framework coverage</div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Automation Frameworks</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Java Selenium</span>
+          <span class="skill-chip">Robot Framework</span>
+          <span class="skill-chip">TestNG</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Qualitia Scriptless</span>
+          <span class="skill-chip">UFT</span>
+          <span class="skill-chip">ConfirmIQ</span>
+          <span class="skill-chip">Azure</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Testing Practices</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Functional Testing</span>
+          <span class="skill-chip">Regression Testing</span>
+          <span class="skill-chip">API Testing</span>
+          <span class="skill-chip">Mobile Testing</span>
+          <span class="skill-chip">Cross-Browser Testing</span>
+          <span class="skill-chip">Agile / Waterfall</span>
+          <span class="skill-chip">Cloud Migration Testing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools &amp; Languages</h3>
+        <div class="skill-list">
+          <span class="skill-chip">JIRA</span>
+          <span class="skill-chip">HP QC / ALM</span>
+          <span class="skill-chip">GIT</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Java</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Leadership</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Team Leadership</span>
+          <span class="skill-chip">Defect Reporting</span>
+          <span class="skill-chip">Stakeholder Reporting</span>
+          <span class="skill-chip">QA Sign-off Docs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Experience</h2></div>
+    <div class="sec-sub">// test_experience_section — build log, chronological</div>
+
+    <div class="timeline">
+      <div class="tl-entry">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Current — Present</div>
+        <div class="tl-role">Consultant</div>
+        <div class="tl-org">Capgemini Pvt. Ltd. · Azure Cloud Migration</div>
+        <ul class="tl-list">
+          <li>Testing on-premise applications in lower environments prior to Azure migration.</li>
+          <li>Validating migrated applications in Azure environments to confirm parity — zero functional regression from the on-premise baseline.</li>
+          <li>Contributed to the successful migration and validation of <strong>150+ applications</strong> to date.</li>
+          <li>Performed environment-to-environment comparison testing across functional, integration, and configuration layers.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Azure</span>
+          <span class="tl-tag">Cloud Migration Testing</span>
+          <span class="tl-tag">Regression Testing</span>
+          <span class="tl-tag">Environment Validation</span>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Aug 2019 — Recent</div>
+        <div class="tl-role">System Engineer</div>
+        <div class="tl-org">Tata Consultancy Services · Client: CIBC, USA (Banking / BFSI)</div>
+        <ul class="tl-list">
+          <li>Led a team of 5–6 associates, coordinating with 9 other teams to keep delivery in sync.</li>
+          <li>Owned complete automation testing lifecycle — requirement gathering through QA sign-off.</li>
+          <li>Managed defect &amp; test tracking via HP ALM, JIRA, and Test Manager.</li>
+          <li>Built and scaled automation frameworks for cross-browser and mobile (iOS / Android / iPad) testing.</li>
+          <li>Tracked overall testing progress and reported status to stakeholders.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Retail Banking</span>
+          <span class="tl-tag">Subject Matter Expert</span>
+          <span class="tl-tag">Robot Framework</span>
+          <span class="tl-tag">Java TestNG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Projects</h2></div>
+    <div class="sec-sub">// test_projects_section — 8 test cases, all passing</div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-09</div><div class="case-title">Azure Cloud Migration — Validation Suite</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>End-to-end migration testing for applications moving from on-premise to Azure. Each application is baseline-tested in its lower on-premise environment, then re-validated post-migration in Azure to confirm identical behavior with zero functional regression. 150+ applications migrated and verified to date.</p>
+        <ul class="case-steps">
+          <li>Test application functionality in on-premise lower environment (baseline)</li>
+          <li>Re-execute full test pass post-migration in Azure environment</li>
+          <li>Compare results against baseline — flag any regression or config drift</li>
+          <li>Sign off application as migration-complete</li>
+        </ul>
+        <div class="case-tags"><span class="case-tag">Azure</span><span class="case-tag">Migration Testing</span><span class="case-tag">Regression</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-01</div><div class="case-title">CIBC Web Automation</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Desktop browser automation suite for CIBC's web banking platform — covering core retail banking flows end-to-end.</p>
+        <div class="case-tags"><span class="case-tag">Selenium</span><span class="case-tag">Java</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-02</div><div class="case-title">CIBC Mobile Web Automation</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Mobile browser automation for CIBC's responsive banking interface, validated across device viewports.</p>
+        <div class="case-tags"><span class="case-tag">Mobile Testing</span><span class="case-tag">Cross-Browser</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-03</div><div class="case-title">CIBC Mobile App Automation</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Native test automation for the CIBC mobile application across iOS, Android, and iPad platforms.</p>
+        <div class="case-tags"><span class="case-tag">iOS</span><span class="case-tag">Android</span><span class="case-tag">iPad</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-04</div><div class="case-title">CAMS Automation</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Designed and built a custom user interface for the client as part of the CAMS automation initiative.</p>
+        <div class="case-tags"><span class="case-tag">UI Design</span><span class="case-tag">Automation</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-05</div><div class="case-title">Horizon Application Automation</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Automated a desktop application end-to-end using the Qualitia scriptless automation tool.</p>
+        <div class="case-tags"><span class="case-tag">Qualitia</span><span class="case-tag">Desktop App</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-06</div><div class="case-title">CIBC CLASS Modeling</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Built ConfirmIQ functional and automation models for the CIBC CLASS application.</p>
+        <div class="case-tags"><span class="case-tag">ConfirmIQ</span><span class="case-tag">Modeling</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-07</div><div class="case-title">Database Comparison Utility</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Created a custom utility to compare database states and generate readable Excel comparison reports.</p>
+        <div class="case-tags"><span class="case-tag">SQL</span><span class="case-tag">Excel Reporting</span></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div><div class="case-id">TC-08</div><div class="case-title">CIBC Mortgage Web Application</div></div>
+        <span class="badge">Pass</span>
+      </div>
+      <div class="case-body">
+        <p>Automated the CIBC mortgage web application's core workflows using Robot Framework.</p>
+        <div class="case-tags"><span class="case-tag">Robot Framework</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Achievements</h2></div>
+    <div class="sec-sub">// test_achievements_section — recognitions logged</div>
+    <ul class="tl-list" style="max-width:680px;">
+      <li><strong>Applause Award</strong> (Jul 2024) — successful delivery of automation package with zero issues.</li>
+      <li><strong>On The Spot Award</strong> (Apr 2024) — project delivered without production issues.</li>
+      <li><strong>Best Practice Sharing – Team Award</strong> (Oct 2023) — recognized for quality, schedule adherence, and cost savings.</li>
+      <li><strong>Continuous Feedback Star</strong> (Dec 2022) — consistent process-improvement feedback.</li>
+      <li><strong>Service &amp; Commitment Award</strong> (Aug 2022) — recognition for dedicated service.</li>
+      <li><strong>Star of the Month</strong> (Dec 2021) — outstanding contribution to the organization.</li>
+      <li><strong>Client Appreciation</strong> — recognized directly by CIBC for automation delivery and implementation support.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Certifications &amp; Education</h2></div>
+    <div class="sec-sub">// test_certs_section — credentials validated</div>
+    <div class="cert-grid">
+      <div class="cert">
+        <div class="cert-name">MFDM™ AI Aware Certification</div>
+        <div class="cert-desc">Digital — completed training program for MFDM awareness.</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">MKCL Core Java Certification</div>
+        <div class="cert-desc">Jan 2019 — Core &amp; Advanced Java fundamentals.</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">ConfirmIQ Green Belt</div>
+        <div class="cert-desc">ConfirmIQ modeling — functional &amp; automation test case creation.</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">ConfirmIQ Brown Belt</div>
+        <div class="cert-desc">Advanced ConfirmIQ modeling and scripting.</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">MCA — Savitribai Phule Pune University</div>
+        <div class="cert-desc">Dr. Moonje Institute of Management &amp; Computer Studies, Nashik · 2022</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">BCA — Savitribai Phule Pune University</div>
+        <div class="cert-desc">K.K. Wagh Computer Science College, Nashik · 2019</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Contact</h2></div>
+    <div class="sec-sub">// test_contact_section — ready to connect</div>
+    <div class="contact-panel">
+      <div>
+        <h3>Let's run this suite together.</h3>
+        <p>Open to QA / automation testing roles in banking, fintech, and beyond. Reach out — I usually respond within a day.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:shraddheshkulkarni1999@gmail.com">✉ shraddheshkulkarni1999@gmail.com</a>
+        <a href="tel:+919623130900">📞 +91 96231 30900</a>
+        <a href="https://www.linkedin.com/in/shraddhesh-kulkarni-58130517a" target="_blank" rel="noopener">🔗 LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Suite: shraddhesh_kulkarni.spec — <span class="pass-final">8 passed</span>, 0 failed, 0 skipped — © 2026 Shraddhesh Kulkarni
+  </div>
+</footer>
+
+</body>
+</html>
